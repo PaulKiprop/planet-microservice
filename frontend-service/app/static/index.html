@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orbital Tasking Console</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Orbital Tasking Platform</p>
+        <h1>Mission requests, scheduling decisions, and live task state in one view.</h1>
+        <p class="lede">
+          Submit a tasking request to the backend and watch the scheduler classify it as
+          accepted, queued, or rejected.
+        </p>
+      </section>
+
+      <section class="grid">
+        <article class="panel form-panel">
+          <div class="panel-header">
+            <h2>Create Task</h2>
+            <p>All times must include a timezone offset.</p>
+          </div>
+          <form id="task-form" class="task-form">
+            <label>
+              Latitude
+              <input id="latitude" name="latitude" type="number" step="0.0001" min="-90" max="90" required />
+            </label>
+            <label>
+              Longitude
+              <input id="longitude" name="longitude" type="number" step="0.0001" min="-180" max="180" required />
+            </label>
+            <label>
+              Priority
+              <select id="priority" name="priority">
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+            </label>
+            <label>
+              Requested For
+              <input id="requested_for" name="requested_for" type="datetime-local" required />
+            </label>
+            <button type="submit">Submit Task</button>
+            <p id="form-status" class="form-status" role="status"></p>
+          </form>
+        </article>
+
+        <article class="panel task-panel">
+          <div class="panel-header panel-header-inline">
+            <div>
+              <h2>Recent Tasks</h2>
+              <p>Newest requests appear first.</p>
+            </div>
+            <button id="refresh-button" class="ghost-button" type="button">Refresh</button>
+          </div>
+          <div id="task-list" class="task-list"></div>
+        </article>
+      </section>
+    </main>
+
+    <template id="task-card-template">
+      <article class="task-card">
+        <header class="task-card-header">
+          <div>
+            <p class="task-id"></p>
+            <h3 class="decision-label"></h3>
+          </div>
+          <span class="decision-pill"></span>
+        </header>
+        <dl class="task-meta"></dl>
+      </article>
+    </template>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+  </html>

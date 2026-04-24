@@ -1,0 +1,1 @@
+"""Schemas for frontend service."""
